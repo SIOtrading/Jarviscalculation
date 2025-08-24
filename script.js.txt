@@ -1,0 +1,38 @@
+document.getElementById("calcForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  
+  let lotSize = parseFloat(document.getElementById("lotSize").value);
+  let slPoint = parseInt(document.getElementById("slPoint").value);
+  let distance = parseInt(document.getElementById("distance").value);
+  let multiply = parseFloat(document.getElementById("multiply").value);
+  let maxLotSize = parseFloat(document.getElementById("maxLotSize").value);
+  
+  let totalLoss = 0;
+  let currentLotSize = lotSize;
+  let currentSL = slPoint;
+  let lossList = document.getElementById("lossList");
+  lossList.innerHTML = ""; // Clear previous results
+  
+  for (let i = 1; i <= 8; i++) {
+    // คำนวณ loss ของแต่ละไม้
+    let loss = currentLotSize * currentSL;
+    totalLoss += loss;
+    
+    // แสดงผลลัพธ์ของไม้แต่ละอัน
+    let listItem = document.createElement("li");
+    listItem.textContent = `ไม้ที่ ${i} - Lot: ${currentLotSize.toFixed(2)} | SL: ${currentSL} | Loss: ${loss.toFixed(2)}`;
+    lossList.appendChild(listItem);
+    
+    // คำนวณ Lot และ SL สำหรับไม้ถัดไป
+    currentLotSize = (currentLotSize * multiply).toFixed(2);
+    currentSL = currentSL - distance;
+    
+    // ตรวจสอบว่า Lot size ไม่เกิน Max Lot size
+    if (currentLotSize > maxLotSize) {
+      currentLotSize = maxLotSize;
+    }
+  }
+  
+  // แสดงผล Total Loss
+  document.getElementById("totalLoss").textContent = `Total Loss: ${totalLoss.toFixed(2)}`;
+});
